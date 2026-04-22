@@ -20,28 +20,6 @@ La aplicación se ejecuta en el puerto 8080 y se conecta a una base de datos Mon
 - MongoDB corriendo en localhost:27017
 - Maven instalado
 
-### Instalación y Ejecución
-
-1. Clona o descarga el proyecto.
-2. Navega al directorio raíz del proyecto.
-3. Ejecuta el comando para compilar y ejecutar:
-
-   ```bash
-   mvn spring-boot:run
-   ```
-
-   O usando el wrapper de Maven:
-
-   ```bash
-   ./mvnw spring-boot:run
-   ```
-
-   En Windows:
-
-   ```cmd
-   mvnw.cmd spring-boot:run
-   ```
-
 ## Estructura del Proyecto
 
 - **controllers/**: Controladores REST para manejar las peticiones HTTP.
@@ -107,17 +85,6 @@ Los DTOs se utilizan para transferir datos entre el cliente y el servidor, asegu
 - `ComentarioDTO`: Para añadir comentarios.
 - `ValoracionDTO`: Para añadir valoraciones.
 
-## Pruebas
-
-El proyecto incluye pruebas unitarias en el directorio `test/`. Para ejecutar las pruebas:
-
-```bash
-mvn test
-```
-
-## Contribución
-
-Este proyecto es una tarea académica. Para contribuciones, por favor contacta al autor.
 
 ## Autor
 
