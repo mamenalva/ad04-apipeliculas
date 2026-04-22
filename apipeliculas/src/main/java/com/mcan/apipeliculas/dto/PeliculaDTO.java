@@ -14,8 +14,6 @@ public class PeliculaDTO {
     private String titulo;
     private String genero;
 
-    private String creadoPorNombre;
-
     private List<ComentarioDTO> comentarios;
     private List<ValoracionDTO> valoraciones;
 }

@@ -2,12 +2,8 @@ package com.mcan.apipeliculas.controller;
 
 import com.mcan.apipeliculas.dto.UsuarioCreateDTO;
 import com.mcan.apipeliculas.dto.UsuarioDTO;
-import com.mcan.apipeliculas.model.Usuario;
 import com.mcan.apipeliculas.services.UsuarioService;
-import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -19,32 +15,32 @@ public class UsuarioController {
     @Autowired
     private UsuarioService usuarioService;
 
-    // 🔹 LISTAR TODOS
+    // Listar todas los usuarios
     @GetMapping
     public List<UsuarioDTO> getAll() {
         return usuarioService.getAll();
     }
 
-    // 🔹 OBTENER POR ID
+    // Obtener un usuario por ID
     @GetMapping("/{id}")
     public UsuarioDTO getById(@PathVariable String id) {
         return usuarioService.getById(id);
     }
 
-    // 🔹 CREAR USUARIO
+    // Crear un nuevo usuario
     @PostMapping
     public UsuarioDTO create(@RequestBody UsuarioCreateDTO dto) {
         return usuarioService.create(dto);
     }
 
-    // 🔹 ACTUALIZAR
+    // Actualizar un usuario existente
     @PutMapping("/{id}")
     public UsuarioDTO update(@PathVariable String id,
                              @RequestBody UsuarioCreateDTO dto) {
         return usuarioService.update(id, dto);
     }
 
-    // 🔹 BORRAR
+    // Borrar un usuario
     @DeleteMapping("/{id}")
     public void delete(@PathVariable String id) {
         usuarioService.delete(id);

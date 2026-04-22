@@ -18,7 +18,7 @@ public class UsuarioService {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    // 🔄 ENTITY -> DTO
+    // Convertir ENTITY -> DTO
     private UsuarioDTO toDTO(Usuario u) {
 
         UsuarioDTO dto = new UsuarioDTO();
@@ -34,14 +34,14 @@ public class UsuarioService {
         return dto;
     }
 
-    // 🔄 DTO -> ENTITY (CREATE)
+    // Convertir DTO -> ENTITY (CREATE)
     private Usuario toEntity(UsuarioCreateDTO dto) {
 
         Usuario u = new Usuario();
         u.setNombre(dto.getNombre());
         u.setEmail(dto.getEmail());
 
-        // 🔐 contraseña (sin ñ)
+        // contraseña
         u.setPassword(dto.getContraseña());
 
         // inicializamos listas
@@ -50,7 +50,7 @@ public class UsuarioService {
         return u;
     }
 
-    // 🔹 LISTAR
+    // Listar todas los usuarios
     public List<UsuarioDTO> getAll() {
         return usuarioRepository.findAll()
                 .stream()
@@ -58,20 +58,20 @@ public class UsuarioService {
                 .collect(Collectors.toList());
     }
 
-    // 🔹 POR ID
+    // Obtener un usuario por ID
     public UsuarioDTO getById(String id) {
         return usuarioRepository.findById(id)
                 .map(this::toDTO)
                 .orElse(null);
     }
 
-    // 🔹 CREAR
+    // Cear un nuevo usuario
     public UsuarioDTO create(UsuarioCreateDTO dto) {
         Usuario saved = usuarioRepository.save(toEntity(dto));
         return toDTO(saved);
     }
 
-    // 🔹 ACTUALIZAR
+    // Actualizar un usuario existente
     public UsuarioDTO update(String id, UsuarioCreateDTO dto) {
 
         return usuarioRepository.findById(id)
@@ -86,7 +86,7 @@ public class UsuarioService {
                 .orElse(null);
     }
 
-    // 🔹 BORRAR
+    // Borrar un usuario
     public void delete(String id) {
         usuarioRepository.deleteById(id);
     }

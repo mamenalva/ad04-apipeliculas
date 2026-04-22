@@ -25,7 +25,7 @@ public class PeliculaService {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    // 🔄 ENTITY -> DTO
+    // Convertir ENTITY -> DTO
     private PeliculaDTO toDTO(Pelicula p) {
 
         PeliculaDTO dto = new PeliculaDTO();
@@ -56,7 +56,7 @@ public class PeliculaService {
         return dto;
     }
 
-    // 🔄 DTO -> ENTITY
+    // Convertir DTO -> ENTITY (CREATE)
     public Pelicula toEntity(PeliculaCreateDTO dto) {
 
         Pelicula p = new Pelicula();
@@ -69,7 +69,7 @@ public class PeliculaService {
         return p;
     }
 
-    // 🔹 LISTAR
+    // Listar todas las películas
     public List<PeliculaDTO> getAll() {
         return peliculaRepository.findAll()
                 .stream()
@@ -77,19 +77,20 @@ public class PeliculaService {
                 .collect(Collectors.toList());
     }
 
-    // 🔹 POR ID
+    // Obtener una película por ID
     public PeliculaDTO getById(String id) {
         return peliculaRepository.findById(id)
                 .map(this::toDTO)
                 .orElse(null);
     }
 
-    // 🔹 CREAR
+    // Crear una nueva película
     public PeliculaDTO create(PeliculaCreateDTO dto) {
         Pelicula saved = peliculaRepository.save(toEntity(dto));
         return toDTO(saved);
     }
 
+    // Convertir Comentario -> ComentarioDTO
     private ComentarioDTO toComentarioDTO(Comentario c) {
         ComentarioDTO dto = new ComentarioDTO();
         dto.setUsuarioId(c.getUsuarioId());
@@ -97,6 +98,7 @@ public class PeliculaService {
         return dto;
     }
 
+    // Convertir Valoracion -> ValoracionDTO
     private ValoracionDTO toValoracionDTO(Valoracion v) {
         ValoracionDTO dto = new ValoracionDTO();
         dto.setUsuarioId(v.getUsuarioId());
@@ -104,7 +106,7 @@ public class PeliculaService {
         return dto;
     }
 
-    // 🔹 ACTUALIZAR
+    // Actualizar una película existente
     public PeliculaDTO update(String id, PeliculaCreateDTO dto) {
 
         return peliculaRepository.findById(id)
@@ -118,7 +120,7 @@ public class PeliculaService {
                 .orElse(null);
     }
 
-    // 🔹 BORRAR
+    // Borrar una película
     public void delete(String id) {
         peliculaRepository.deleteById(id);
     }
@@ -138,6 +140,7 @@ public class PeliculaService {
         return toDTO(peliculaRepository.save(p));
     }
 
+    // Añadir valoración a una película
     public PeliculaDTO addValoracion(String peliculaId, ValoracionDTO dto) {
 
         Pelicula p = peliculaRepository.findById(peliculaId).orElse(null);
@@ -153,6 +156,7 @@ public class PeliculaService {
         return toDTO(peliculaRepository.save(p));
     }
 
+    // Obtener la media de valoraciones de una película
     public double getMediaValoraciones(String peliculaId) {
 
         Pelicula p = peliculaRepository.findById(peliculaId).orElse(null);
